@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصة حب · A Love Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .start-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .start-lang {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 20;
+    }
+    body[dir="rtl"] .start-lang { right: auto; left: 1rem; }
+    .start-lang button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.35s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+    .start-lang button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.02);
+    }
+    .start-box {
+      text-align: center;
+      max-width: 420px;
+      background: linear-gradient(165deg, rgba(255, 245, 248, 0.97) 0%, rgba(252, 228, 236, 0.95) 100%);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 32px rgba(194, 24, 91, 0.12), 0 0 0 1px rgba(255,255,255,0.6);
+      border: 1px solid rgba(248, 187, 217, 0.5);
+      position: relative;
+      overflow: hidden;
+      animation: startCardIn 0.8s ease forwards;
+    }
+    .start-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #e91e63, #d4a574, #e91e63);
+      background-size: 200% 100%;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+    @keyframes startCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 0; }
+      50% { background-position: 100% 0; }
+    }
+    .start-box h1 {
+      color: #3d2c3d;
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0 0 1.75rem;
+      line-height: 1.5;
+      animation: startTextIn 0.6s ease 0.2s forwards;
+      opacity: 0;
+    }
+    @keyframes startTextIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .start-link {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 24px rgba(233, 30, 99, 0.35);
+      animation: startTextIn 0.6s ease 0.4s forwards;
+      opacity: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .start-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .start-link:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 48px rgba(233, 30, 99, 0.4);
+    }
+    .start-link:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true">
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+  </div>
+  <div class="start-lang">
+    <button type="button" id="langBtn">EN | العربية</button>
+  </div>
+  <div class="start-page">
+    <div class="start-box">
+      <h1 data-en="Something small is waiting for you. Click to open it." data-ar="في شي صغير بانتظارك. اضغطي لتفتحيه.">Something small is waiting for you. Click to open it.</h1>
+      <a href="index.html" class="start-link" data-en="👉 Open the story" data-ar="👉 افتحي القصة">👉 Open the story</a>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function setLang(lang) {
+        localStorage.setItem('love-lang', lang);
+        document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.body.setAttribute('lang', lang);
+        document.querySelectorAll('[data-en][data-ar]').forEach(function(el) {
+          el.textContent = el.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
+        });
+      }
+      var lang = localStorage.getItem('love-lang') || 'en';
+      setLang(lang);
+      document.getElementById('langBtn').onclick = function() {
+        setLang(lang === 'ar' ? 'en' : 'ar');
+        lang = localStorage.getItem('love-lang');
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصة حب · A Love Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="hearts-bg" aria-hidden="true">
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+    <span class="heart-float">♥</span>
+  </div>
+  <header class="header">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+      <span class="lang-option active" data-lang="en">EN</span>
+      <span class="lang-sep">|</span>
+      <span class="lang-option" data-lang="ar">العربية</span>
+    </button>
+  </header>
+
+  <main class="main">
+    <!-- Page 1: Airport intro -->
+    <section class="page page-1 active" data-page="1">
+      <div class="card">
+        <p class="text line-1" data-en="I'm at the airport, travelling." data-ar="أنا هلّق بالمطار، مسافر."></p>
+        <p class="text line-2" data-en="I have a 3-hour flight," data-ar="عندي 3 ساعات طيران،"></p>
+        <p class="text line-3" data-en="and two options:" data-ar="وخيارين:"></p>
+        <p class="text line-4" data-en="either sleep a weird nap," data-ar="إمّا نام نوْمة غريبة،"></p>
+        <p class="text line-5" data-en="or do something a little smart." data-ar="أو أعمل حركة ذكية شوي."></p>
+        <p class="text line-6" data-en="I thought: instead of the trip just being a change of place," data-ar="قلت بدل ما يكون السفر بس تغيير مكان،"></p>
+        <p class="text line-7" data-en="why couldn’t it also be a chance for an unexpected beginning?" data-ar="ليش ما يكون كمان احتمال لبداية غير متوقّعة؟"></p>
+        <p class="text line-8" data-en="So consider this a decision at 30,000 feet." data-ar="فاعتبري هيدا قرار على ارتفاع 30 ألف قدم."></p>
+        <button type="button" class="btn btn-primary" data-action="next" data-en="👉 Continue (you can still change your mind 😌)" data-ar="👉 Continue (لسّا في فرصة تغيّري رأيك 😌)"></button>
+      </div>
+    </section>
+
+    <!-- Page 2: Sudden decision -->
+    <section class="page page-2" data-page="2">
+      <div class="card">
+        <p class="text" data-en="Some decisions are made suddenly." data-ar="بعض القرارات بتنعمل فجأة."></p>
+        <p class="text" data-en="This is one of them." data-ar="وهيدي واحدة منهن."></p>
+        <p class="text" data-en="Since the trip is a bit long," data-ar="بما إنو الرحلة طويلة شوي،"></p>
+        <p class="text" data-en="let’s see what could come from a simple idea." data-ar="خلّينا نشوف شو ممكن يطلع من فكرة بسيطة."></p>
+        <button type="button" class="btn btn-primary" data-action="next" data-en="👉 Next" data-ar="👉 Next"></button>
+      </div>
+    </section>
+
+    <!-- Page 3: The real question -->
+    <section class="page page-3" data-page="3">
+      <div class="card">
+        <p class="text" data-en="And now we get to the real question:" data-ar="وهلق نجي للسؤال الحقيقي:"></p>
+        <p class="text" data-en="Not the start of something," data-ar="مش بداية شي،"></p>
+        <p class="text" data-en="not promises," data-ar="مش وعود،"></p>
+        <p class="text" data-en="and not a big story." data-ar="ولا قصة كبيرة."></p>
+        <p class="text" data-en="Just getting to know each other on the way—we talk and see if the path could lead somewhere nice." data-ar="بس تعارف عالهادي، نحكي ونشوف إذا الطريق ممكن يودّينا لمحل حلو."></p>
+        <p class="text question-label" data-en="The question:" data-ar="السؤال:"></p>
+        <p class="text question" data-en="Would you like us to get to know each other and see where it could lead?" data-ar="بتحبّي نكون عم نتعرّف على بعض ونشوف وين ممكن توصل؟"></p>
+        <div class="options">
+          <button type="button" class="btn btn-option" data-choice="yes" data-en="😄 Yes" data-ar="😄 إي"></button>
+          <button type="button" class="btn btn-option" data-choice="no" data-en="🙂 No" data-ar="🙂 لا"></button>
+          <button type="button" class="btn btn-option" data-choice="mom" data-en="😂 Let me ask mom" data-ar="😂 خلّيني إسأل ماما"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 4: Final touch (response by choice) -->
+    <section class="page page-4" data-page="4">
+      <div class="card card-result" data-choice-container>
+        <div class="result result-yes" data-choice="yes" hidden>
+          <p class="text" data-en="Perfect. Fasten your seatbelt… takeoff has begun ✈️😌" data-ar="Perfect. شدّي الحزام… الإقلاع بلّش ✈️😌"></p>
+        </div>
+        <div class="result result-no" data-choice="no" hidden>
+          <p class="text" data-en="I’ll ask the pilot to make a landing ✌️" data-ar="لاطلب من الطيار يعمل هبوط ✌️"></p>
+        </div>
+        <div class="result result-mom" data-choice="mom" hidden>
+          <p class="text" data-en="Wise answer 😄 Let’s consider it preliminary approval, pending higher management 👩‍👧" data-ar="جواب حكيم 😄 خلّينا نعتبرها موافقة مبدئية بانتظار الإدارة العليا 👩‍👧"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
